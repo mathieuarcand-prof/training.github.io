@@ -14,38 +14,51 @@
             --text: #f3f4f6;
             --muted: #9ca3af;
             --danger: #ef4444;
+            --border: #2e2e2e;
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-bottom: 80px; }
-        h1 { font-size: 1.5rem; margin-bottom: 16px; text-align: center; }
+        h1 { font-size: 1.4rem; margin: 0 0 16px 0; text-align: center; }
         
         .card { background: var(--card); padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
         
         /* Formulaire */
         .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 1rem; }
+        label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+        input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 1rem; appearance: none; }
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
         
-        button { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--primary); color: white; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
-        button:active { opacity: 0.8; }
+        button.primary-btn { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--primary); color: white; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 4px; }
+        button.primary-btn:active { opacity: 0.8; }
         
         /* Chrono */
-        .timer-box { display: flex; justify-content: space-between; align-items: center; }
-        .timer-display { font-size: 1.5rem; font-weight: bold; font-variant-numeric: tabular-nums; }
-        .timer-btns { display: flex; gap: 8px; }
-        .timer-btns button { width: auto; padding: 8px 14px; margin: 0; font-size: 0.9rem; background: #333; }
+        .timer-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+        .timer-display { font-size: 1.4rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+        .timer-btns { display: flex; gap: 6px; }
+        .timer-btns button { width: auto; padding: 8px 12px; margin: 0; font-size: 0.85rem; background: #2a2a2a; color: white; border: none; border-radius: 6px; cursor: pointer; }
+
+        /* Filtres par muscle */
+        .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+        .filter-bar::-webkit-scrollbar { display: none; }
+        .filter-chip { background: #2a2a2a; color: var(--muted); border: 1px solid #333; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); font-weight: 600; }
+
+        /* Groupes par journée */
+        .day-header { font-size: 0.9rem; font-weight: bold; color: var(--primary); text-transform: capitalize; margin: 16px 0 8px 4px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+        .day-header:first-child { margin-top: 0; }
 
         /* Historique */
-        .log-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #2e2e2e; }
+        .log-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
         .log-item:last-child { border-bottom: none; }
-        .log-title { font-weight: bold; font-size: 1.05rem; }
-        .log-details { color: var(--primary); font-weight: 600; margin-top: 2px; }
-        .log-date { font-size: 0.75rem; color: var(--muted); }
-        .delete-btn { background: transparent; color: var(--danger); width: auto; padding: 8px; margin: 0; font-size: 1.2rem; }
+        .log-header { display: flex; align-items: center; gap: 8px; }
+        .muscle-badge { font-size: 0.7rem; background: #2a2a2a; color: var(--muted); padding: 2px 8px; border-radius: 4px; border: 1px solid #3a3a3a; }
+        .log-title { font-weight: bold; font-size: 1rem; }
+        .log-details { color: #e5e7eb; font-size: 0.95rem; margin-top: 4px; }
+        .log-details span { color: var(--primary); font-weight: bold; }
+        .delete-btn { background: transparent; border: none; color: var(--danger); padding: 8px; font-size: 1.1rem; cursor: pointer; }
         
-        .export-btn { background: #2a2a2a; color: var(--muted); font-size: 0.85rem; margin-top: 20px; }
+        .export-btn { width: 100%; padding: 12px; border: 1px solid #333; border-radius: 8px; background: #1e1e1e; color: var(--muted); font-size: 0.85rem; margin-top: 10px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -55,7 +68,7 @@
     <!-- Chronomètre de repos -->
     <div class="card timer-box">
         <div>
-            <div style="font-size: 0.8rem; color: var(--muted);">Repos</div>
+            <div style="font-size: 0.75rem; color: var(--muted);">Repos</div>
             <div class="timer-display" id="timer">01:30</div>
         </div>
         <div class="timer-btns">
@@ -68,18 +81,31 @@
 
     <!-- Formulaire d'ajout -->
     <div class="card">
+        <div class="row">
+            <div class="form-group">
+                <label>Date de la séance</label>
+                <input type="date" id="session-date">
+            </div>
+            <div class="form-group">
+                <label>Groupe musculaire</label>
+                <select id="muscle-group" onchange="updateExerciseSuggestions()">
+                    <option value="Pectoraux">Pectoraux</option>
+                    <option value="Dos">Dos</option>
+                    <option value="Jambes">Jambes</option>
+                    <option value="Épaules">Épaules</option>
+                    <option value="Bras">Bras (Biceps/Triceps)</option>
+                    <option value="Abdos">Abdos / Gainage</option>
+                    <option value="Cardio">Cardio / Autre</option>
+                </select>
+            </div>
+        </div>
+
         <div class="form-group">
             <label>Exercice</label>
             <input type="text" id="exercise" list="exercise-list" placeholder="Ex: Développé couché">
-            <datalist id="exercise-list">
-                <option value="Développé couché">
-                <option value="Squat">
-                <option value="Soulevé de terre">
-                <option value="Tractions">
-                <option value="Développé militaire">
-                <option value="Rowing barre">
-            </datalist>
+            <datalist id="exercise-list"></datalist>
         </div>
+
         <div class="row">
             <div class="form-group">
                 <label>Poids (kg / lbs)</label>
@@ -90,63 +116,156 @@
                 <input type="number" id="reps" inputmode="numeric" placeholder="10">
             </div>
         </div>
-        <button onclick="addEntry()">+ Enregistrer la série</button>
+        <button class="primary-btn" onclick="addEntry()">+ Enregistrer la série</button>
     </div>
 
-    <!-- Historique -->
-    <div class="card">
-        <div style="font-weight: bold; margin-bottom: 10px;">Séries récentes</div>
+    <!-- Filtres par muscle -->
+    <div class="filter-bar" id="filter-bar">
+        <div class="filter-chip active" onclick="setFilter('Tous', this)">Tous</div>
+        <div class="filter-chip" onclick="setFilter('Pectoraux', this)">Pectoraux</div>
+        <div class="filter-chip" onclick="setFilter('Dos', this)">Dos</div>
+        <div class="filter-chip" onclick="setFilter('Jambes', this)">Jambes</div>
+        <div class="filter-chip" onclick="setFilter('Épaules', this)">Épaules</div>
+        <div class="filter-chip" onclick="setFilter('Bras', this)">Bras</div>
+        <div class="filter-chip" onclick="setFilter('Abdos', this)">Abdos</div>
+    </div>
+
+    <!-- Historique groupé par journée -->
+    <div class="card" id="history-container">
         <div id="history"></div>
     </div>
 
-    <button class="export-btn" onclick="exportCSV()">📥 Exporter mes données (CSV)</button>
+    <button class="export-btn" onclick="exportCSV()">📥 Exporter mes données (Excel / CSV)</button>
 
     <script>
-        let logs = JSON.parse(localStorage.getItem('workoutLogs')) || [];
+        let logs = JSON.parse(localStorage.getItem('workoutLogsV2')) || [];
+        let currentFilter = 'Tous';
         let timerInterval;
+
+        // Suggestions de base par muscle
+        const defaultExercises = {
+            "Pectoraux": ["Développé couché", "Développé incliné haltères", "Écarté poulie", "Dips", "Pompes"],
+            "Dos": ["Tractions", "Tirage vertical", "Rowing barre", "Tirage horizontal", "Soulevé de terre"],
+            "Jambes": ["Squat", "Presse à cuisses", "Leg extension", "Leg curl", "Fentes", "Mollets debout"],
+            "Épaules": ["Développé militaire", "Élévations latérales", "Oiseau haltères", "Face pull"],
+            "Bras": ["Curl barre", "Curl haltères", "Extension triceps poulie", "Barre au front"],
+            "Abdos": ["Crunch", "Relevé de jambes", "Planche"],
+            "Cardio": ["Course à pied", "Vélo", "Rameur"]
+        };
+
+        // Initialiser la date d'aujourd'hui
+        function initDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('session-date').value = today;
+        }
+
+        // Mettre à jour les suggestions selon le muscle choisi
+        function updateExerciseSuggestions() {
+            const muscle = document.getElementById('muscle-group').value;
+            const datalist = document.getElementById('exercise-list');
+            
+            // Combiner les exercices par défaut et ceux déjà enregistrés par l'utilisateur pour ce muscle
+            const userExercises = logs.filter(l => l.muscle === muscle).map(l => l.exercise);
+            const combined = [...new Set([...(defaultExercises[muscle] || []), ...userExercises])];
+            
+            datalist.innerHTML = combined.map(ex => `<option value="${ex}">`).join('');
+        }
+
+        function setFilter(muscle, element) {
+            currentFilter = muscle;
+            document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+            element.classList.add('active');
+            renderLogs();
+        }
+
+        function formatDateLabel(dateStr) {
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+            
+            if (dateStr === today) return "Aujourd'hui";
+            if (dateStr === yesterday) return "Hier";
+            
+            const [year, month, day] = dateStr.split('-');
+            const dateObj = new Date(year, month - 1, day);
+            return dateObj.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+        }
 
         function renderLogs() {
             const historyDiv = document.getElementById('history');
-            if (logs.length === 0) {
-                historyDiv.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 10px;">Aucune série enregistrée.</div>';
+            
+            // Filtrer par muscle
+            const filteredLogs = currentFilter === 'Tous' 
+                ? logs 
+                : logs.filter(l => l.muscle === currentFilter);
+
+            if (filteredLogs.length === 0) {
+                historyDiv.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 15px;">Aucune série enregistrée pour cette sélection.</div>';
                 return;
             }
-            historyDiv.innerHTML = logs.map((log, index) => `
-                <div class="log-item">
-                    <div>
-                        <div class="log-title">${log.exercise}</div>
-                        <div class="log-details">${log.weight} × ${log.reps} reps</div>
-                        <div class="log-date">${log.date}</div>
-                    </div>
-                    <button class="delete-btn" onclick="deleteEntry(${index})">✕</button>
-                </div>
-            `).join('');
+
+            // Trier par date décroissante
+            filteredLogs.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+            // Grouper par date
+            const grouped = {};
+            filteredLogs.forEach(log => {
+                if (!grouped[log.date]) grouped[log.date] = [];
+                grouped[log.date].push(log);
+            });
+
+            let html = '';
+            for (const [date, items] of Object.entries(grouped)) {
+                html += `<div class="day-header">${formatDateLabel(date)}</div>`;
+                items.forEach(log => {
+                    html += `
+                        <div class="log-item">
+                            <div>
+                                <div class="log-header">
+                                    <span class="log-title">${log.exercise}</span>
+                                    <span class="muscle-badge">${log.muscle}</span>
+                                </div>
+                                <div class="log-details"><span>${log.weight}</span> × <span>${log.reps}</span> reps</div>
+                            </div>
+                            <button class="delete-btn" onclick="deleteEntry(${log.id})">✕</button>
+                        </div>
+                    `;
+                });
+            }
+            historyDiv.innerHTML = html;
         }
 
         function addEntry() {
+            const date = document.getElementById('session-date').value;
+            const muscle = document.getElementById('muscle-group').value;
             const exercise = document.getElementById('exercise').value.trim();
             const weight = document.getElementById('weight').value;
             const reps = document.getElementById('reps').value;
 
-            if (!exercise || !weight || !reps) {
+            if (!date || !exercise || !weight || !reps) {
                 alert("Remplis tous les champs !");
                 return;
             }
 
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            logs.push({
+                id: Date.now(),
+                date,
+                muscle,
+                exercise,
+                weight,
+                reps
+            });
 
-            logs.unshift({ exercise, weight, reps, date: dateStr });
-            localStorage.setItem('workoutLogs', JSON.stringify(logs));
+            localStorage.setItem('workoutLogsV2', JSON.stringify(logs));
             
             document.getElementById('reps').value = '';
+            updateExerciseSuggestions();
             renderLogs();
         }
 
-        function deleteEntry(index) {
+        function deleteEntry(id) {
             if(confirm("Supprimer cette série ?")) {
-                logs.splice(index, 1);
-                localStorage.setItem('workoutLogs', JSON.stringify(logs));
+                logs = logs.filter(l => l.id !== id);
+                localStorage.setItem('workoutLogsV2', JSON.stringify(logs));
                 renderLogs();
             }
         }
@@ -177,18 +296,21 @@
         }
 
         function exportCSV() {
-            let csv = "Date,Exercice,Poids,Repetitions\n";
+            let csv = "Date,Muscle,Exercice,Poids,Repetitions\n";
             logs.forEach(l => {
-                csv += `"${l.date}","${l.exercise}",${l.weight},${l.reps}\n`;
+                csv += `"${l.date}","${l.muscle}","${l.exercise}",${l.weight},${l.reps}\n`;
             });
-            const blob = new Blob([csv], { type: 'text/csv' });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.setAttribute('href', url);
-            a.setAttribute('download', 'entrainement.csv');
+            a.setAttribute('download', 'carnet_muscu.csv');
             a.click();
         }
 
+        // Démarrage
+        initDate();
+        updateExerciseSuggestions();
         renderLogs();
     </script>
 </body>
